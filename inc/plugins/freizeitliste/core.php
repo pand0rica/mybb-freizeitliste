@@ -294,7 +294,12 @@ class FreizeitlisteCore
         }
 
         eval('$html = "'.$templates->get('freizeit_submit_form').'";');
-        return $html;
+
+        // Collapsed by default (native <details>, no JavaScript). The summary acts as the header,
+        // so the template's own header row is hidden to avoid showing the title twice.
+        return '<style>.freizeit-submit form tr:first-child { display: none; }</style>'
+            .'<details class="freizeit-submit"><summary class="thead" style="cursor:pointer;"><strong>'
+            .$lang->freizeit_submit_title.'</strong></summary>'.$html.'</details>';
     }
 
     public static function build_overview_html()

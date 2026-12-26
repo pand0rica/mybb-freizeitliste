@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The overview on `freizeit.php` now shows the categories as tabs at the top; only the
   selected category is displayed (`freizeit.php?cat=<id>`). Joining, leaving and changing a
   role returns to the same tab.
+- The form for submitting a new activity is collapsed by default and opens with a click on
+  its header.
 
 ### Fixed
 - The pending-approval alert on the board index could appear twice when the plugin was
