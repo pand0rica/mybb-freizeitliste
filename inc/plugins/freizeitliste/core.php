@@ -313,14 +313,15 @@ class FreizeitlisteCore
             $active_id = (int)key($categories);
         }
 
-        // H4W theme: flat dark tabs with an orange accent on the active one.
+        // H4W themes (light and dark): never set a fixed text color, so the theme's own colors stay readable.
+        // The gray tint works on any background; the orange accent marks the active tab.
         $tabs_html = '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">';
         foreach($categories as $category_id => $category) {
             $is_active = ((int)$category_id === $active_id);
             $tab_style = 'display:inline-block; padding:8px 16px; text-decoration:none; border-radius:3px 3px 0 0; border-bottom:2px solid '
-                .($is_active ? '#f0803c; background:rgba(255,255,255,.10); font-weight:bold; color:#fff;' : 'transparent; background:rgba(255,255,255,.04); opacity:.8;');
+                .($is_active ? '#f0803c; background:rgba(128,128,128,.22); font-weight:bold; color:inherit;' : 'transparent; background:rgba(128,128,128,.08);');
             $tabs_html .= '<a href="freizeit.php?cat='.(int)$category_id.'" style="'.$tab_style.'">'
-                .htmlspecialchars_uni($category['name']).' <span style="opacity:.6; font-size:.9em;">('.count($category['entries']).')</span></a>';
+                .htmlspecialchars_uni($category['name']).' <span style="opacity:.8; font-size:.9em;">('.count($category['entries']).')</span></a>';
         }
         $tabs_html .= '</div>';
 
