@@ -73,3 +73,11 @@ $l['freizeit_success_category_updated'] = 'The category has been updated.';
 $l['freizeit_success_category_deleted'] = 'The category has been deleted.';
 $l['freizeit_success_order_saved'] = 'The order has been saved.';
 $l['freizeit_confirm_delete_category'] = 'Do you really want to delete this category?';
+
+// Character sheet review (steckbriefe)
+$l['freizeit_review_empty'] = 'Not listed anywhere yet.';
+$l['freizeit_review_contact'] = 'contact person';
+$l['freizeit_review_pending'] = 'entry awaiting approval';
+$l['freizeit_review_change'] = 'contact change pending';
+$l['freizeit_review_open'] = 'Open the leisure list';
+$l['freizeit_review_queue'] = 'Review pending items';
