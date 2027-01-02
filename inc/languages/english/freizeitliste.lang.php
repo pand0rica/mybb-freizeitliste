@@ -83,4 +83,5 @@ $l['freizeit_review_open'] = 'Open the leisure list';
 $l['freizeit_review_queue'] = 'Review pending items';
 
 // Member profile
+$l['freizeit_profile_title'] = 'Activities';
 $l['freizeit_profile_contact'] = 'contact person';

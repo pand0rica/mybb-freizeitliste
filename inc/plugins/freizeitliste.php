@@ -233,7 +233,7 @@ function freizeitliste_insert_templates()
     $templates = array(
         'freizeit_review' => '<div class="steckbriefe_box freizeit_review"><h3>{$lang->freizeitliste_page_title}</h3>{$content}<p>{$link}</p></div>',
         'freizeit_profile' => '<section class="freizeit_profile">
-<h2>{$lang->freizeitliste_page_title}</h2>
+<h2>{$lang->freizeit_profile_title}</h2>
 <ul class="freizeit_profile_list">{$items}</ul>
 </section>',
         'freizeit_profile_item' => '<li class="freizeit_profile_item">

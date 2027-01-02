@@ -83,4 +83,5 @@ $l['freizeit_review_open'] = 'Zur Freizeitliste';
 $l['freizeit_review_queue'] = 'Freigaben prüfen';
 
 // Member profile
+$l['freizeit_profile_title'] = 'Freizeit';
 $l['freizeit_profile_contact'] = 'Ansprechperson';
