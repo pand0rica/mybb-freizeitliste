@@ -237,12 +237,9 @@ function freizeitliste_insert_templates()
 <ul class="freizeit_profile_list">{$items}</ul>
 </section>',
         'freizeit_profile_item' => '<li class="freizeit_profile_item">
-<div class="freizeit_profile_category">{$activity_category}</div>
-<div class="freizeit_profile_body">
 <div class="freizeit_profile_head"><a class="freizeit_profile_title" href="{$activity_url}">{$activity_title}</a> <span class="freizeit_profile_role">{$activity_role}</span></div>
 <div class="freizeit_profile_time">{$activity_time}</div>
 <div class="freizeit_profile_place">{$activity_place}</div>
-</div>
 </li>',
         'freizeit_overview' => '<html><head><title>{$lang->freizeitliste_page_title}</title>{$headerinclude}</head><body>{$header}{$freizeit_feedback_html}<div class="forum" style="margin-bottom: 12px;">{$freizeit_submit_form}</div>{$freizeit_categories_html}{$footer}</body></html>',
         'freizeit_category_block' => '<div class="thead"><strong>{$category_name}</strong></div><div class="tcat">{$category_description}</div><div class="forumlist">{$category_entries}</div><br />',

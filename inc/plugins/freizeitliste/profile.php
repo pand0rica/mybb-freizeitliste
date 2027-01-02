@@ -24,7 +24,7 @@ function freizeitliste_profile_build()
     }
 
     $p = TABLE_PREFIX;
-    $query = $db->query("SELECT e.id, e.category_id, e.title, e.ort, e.zeit, c.name AS category,
+    $query = $db->query("SELECT e.id, e.category_id, e.title, e.ort, e.zeit,
             t.rolle, t.id AS participant_id, k.id AS contact_id
         FROM {$p}freizeit_entries e
         INNER JOIN {$p}freizeit_categories c ON (c.id = e.category_id)
@@ -35,7 +35,6 @@ function freizeitliste_profile_build()
 
     FreizeitlisteCore::load_language();
     $items = '';
-    $previous = null;
     while ($row = $db->fetch_array($query)) {
         $roles = array();
         if (trim((string)$row['rolle']) !== '') {
@@ -56,12 +55,6 @@ function freizeitliste_profile_build()
         $activity_time = isset($when['zeit']) ? $when['zeit'] : '';
         $activity_place = isset($when['ort']) ? $when['ort'] : '';
         $activity_title = htmlspecialchars_uni((string)$row['title']);
-        // Named once per group; "<wbr>" lets names such as "A/B" wrap after the slash.
-        $activity_category = '';
-        if ($row['category_id'] !== $previous) {
-            $activity_category = str_replace('/', '/<wbr>', htmlspecialchars_uni((string)$row['category']));
-            $previous = $row['category_id'];
-        }
         $activity_url = 'freizeit.php?cat=' . (int)$row['category_id'];
 
         eval('$items .= "' . $templates->get('freizeit_profile_item') . '";');
