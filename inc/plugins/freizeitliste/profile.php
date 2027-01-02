@@ -35,6 +35,7 @@ function freizeitliste_profile_build()
 
     FreizeitlisteCore::load_language();
     $items = '';
+    $previous = null;
     while ($row = $db->fetch_array($query)) {
         $roles = array();
         if (trim((string)$row['rolle']) !== '') {
@@ -55,7 +56,12 @@ function freizeitliste_profile_build()
         $activity_time = isset($when['zeit']) ? $when['zeit'] : '';
         $activity_place = isset($when['ort']) ? $when['ort'] : '';
         $activity_title = htmlspecialchars_uni((string)$row['title']);
-        $activity_category = htmlspecialchars_uni((string)$row['category']);
+        // Named once per group; "<wbr>" lets names such as "A/B" wrap after the slash.
+        $activity_category = '';
+        if ($row['category_id'] !== $previous) {
+            $activity_category = str_replace('/', '/<wbr>', htmlspecialchars_uni((string)$row['category']));
+            $previous = $row['category_id'];
+        }
         $activity_url = 'freizeit.php?cat=' . (int)$row['category_id'];
 
         eval('$items .= "' . $templates->get('freizeit_profile_item') . '";');
