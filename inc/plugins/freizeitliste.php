@@ -4,8 +4,10 @@ if(!defined('IN_MYBB')) {
 }
 
 require_once MYBB_ROOT.'inc/plugins/freizeitliste/core.php';
+require_once MYBB_ROOT.'inc/plugins/freizeitliste/review.php';
 
 $plugins->add_hook('global_start', 'freizeitliste_global_start');
+$plugins->add_hook('steckbriefe_review_extra', 'freizeitliste_steckbrief_review');
 $plugins->add_hook('index_start', 'freizeitliste_index_alert');
 $plugins->add_hook('index_end', 'freizeitliste_index_alert_fallback');
 $plugins->add_hook('modcp_nav', 'freizeitliste_modcp_nav');
@@ -222,6 +224,7 @@ function freizeitliste_insert_templates()
     global $db;
 
     $templates = array(
+        'freizeit_review' => '<div class="steckbriefe_box freizeit_review"><h3>{$lang->freizeitliste_page_title}</h3>{$content}<p>{$link}</p></div>',
         'freizeit_overview' => '<html><head><title>{$lang->freizeitliste_page_title}</title>{$headerinclude}</head><body>{$header}{$freizeit_feedback_html}<div class="forum" style="margin-bottom: 12px;">{$freizeit_submit_form}</div>{$freizeit_categories_html}{$footer}</body></html>',
         'freizeit_category_block' => '<div class="thead"><strong>{$category_name}</strong></div><div class="tcat">{$category_description}</div><div class="forumlist">{$category_entries}</div><br />',
         'freizeit_entry_block' => '<table border="0" cellspacing="{$theme[\'borderwidth\']}" cellpadding="{$theme[\'tablespace\']}" class="tborder" style="margin-bottom: 10px;"><tr><td class="thead" colspan="2"><strong>{$entry_title}</strong></td></tr><tr><td class="trow1" width="25%"><strong>{$lang->freizeit_ort}</strong></td><td class="trow1">{$entry_ort}</td></tr><tr><td class="trow2"><strong>{$lang->freizeit_zeit}</strong></td><td class="trow2">{$entry_zeit}</td></tr><tr><td class="trow1"><strong>{$lang->freizeit_beschreibung}</strong></td><td class="trow1">{$entry_beschreibung}</td></tr><tr><td class="trow2"><strong>{$lang->freizeit_contacts}</strong></td><td class="trow2">{$entry_contacts}</td></tr><tr><td class="trow1"><strong>{$lang->freizeit_participants}</strong></td><td class="trow1">{$entry_participants}</td></tr><tr><td class="trow2" colspan="2">{$entry_participation_form}</td></tr></table>',
@@ -305,6 +308,7 @@ function freizeitliste_remove_templates()
     global $db;
 
     $titles = array(
+        'freizeit_review',
         'freizeit_overview',
         'freizeit_category_block',
         'freizeit_entry_block',
@@ -317,6 +321,11 @@ function freizeitliste_remove_templates()
     foreach($titles as $title) {
         $db->delete_query('templates', "title='".$db->escape_string($title)."'");
     }
+}
+
+function freizeitliste_steckbrief_review(&$args)
+{
+    $args['html'] .= freizeitliste_review_box($args['uid']);
 }
 
 function freizeitliste_global_start()

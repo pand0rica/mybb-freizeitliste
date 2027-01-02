@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Character sheet review (plugin *steckbriefe*): the team sees participations, contact roles and pending submissions of the account (template `freizeit_review`). Display only.
+
 ### Changed
 - The overview on `freizeit.php` now shows the categories as tabs at the top; only the
   selected category is displayed (`freizeit.php?cat=<id>`). Joining, leaving and changing a

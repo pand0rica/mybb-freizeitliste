@@ -73,3 +73,11 @@ $l['freizeit_success_category_updated'] = 'Kategorie wurde aktualisiert.';
 $l['freizeit_success_category_deleted'] = 'Kategorie wurde gelöscht.';
 $l['freizeit_success_order_saved'] = 'Sortierung wurde gespeichert.';
 $l['freizeit_confirm_delete_category'] = 'Soll diese Kategorie wirklich gelöscht werden?';
+
+// Character sheet review (steckbriefe)
+$l['freizeit_review_empty'] = 'Noch nirgends eingetragen.';
+$l['freizeit_review_contact'] = 'Ansprechperson';
+$l['freizeit_review_pending'] = 'Eintrag wartet auf Freigabe';
+$l['freizeit_review_change'] = 'Kontaktänderung offen';
+$l['freizeit_review_open'] = 'Zur Freizeitliste';
+$l['freizeit_review_queue'] = 'Freigaben prüfen';
