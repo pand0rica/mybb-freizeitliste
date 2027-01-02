@@ -81,3 +81,6 @@ $l['freizeit_review_pending'] = 'Eintrag wartet auf Freigabe';
 $l['freizeit_review_change'] = 'Kontaktänderung offen';
 $l['freizeit_review_open'] = 'Zur Freizeitliste';
 $l['freizeit_review_queue'] = 'Freigaben prüfen';
+
+// Member profile
+$l['freizeit_profile_contact'] = 'Ansprechperson';

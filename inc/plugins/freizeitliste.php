@@ -5,8 +5,15 @@ if(!defined('IN_MYBB')) {
 
 require_once MYBB_ROOT.'inc/plugins/freizeitliste/core.php';
 require_once MYBB_ROOT.'inc/plugins/freizeitliste/review.php';
+require_once MYBB_ROOT.'inc/plugins/freizeitliste/profile.php';
+
+if (defined('THIS_SCRIPT') && THIS_SCRIPT === 'member.php') {
+    global $templatelist;
+    $templatelist = (isset($templatelist) ? $templatelist.',' : '').'freizeit_profile,freizeit_profile_item';
+}
 
 $plugins->add_hook('global_start', 'freizeitliste_global_start');
+$plugins->add_hook('member_profile_end', 'freizeitliste_profile_build');
 $plugins->add_hook('steckbriefe_review_extra', 'freizeitliste_steckbrief_review');
 $plugins->add_hook('index_start', 'freizeitliste_index_alert');
 $plugins->add_hook('index_end', 'freizeitliste_index_alert_fallback');
@@ -225,6 +232,18 @@ function freizeitliste_insert_templates()
 
     $templates = array(
         'freizeit_review' => '<div class="steckbriefe_box freizeit_review"><h3>{$lang->freizeitliste_page_title}</h3>{$content}<p>{$link}</p></div>',
+        'freizeit_profile' => '<section class="freizeit_profile">
+<h2>{$lang->freizeitliste_page_title}</h2>
+<ul class="freizeit_profile_list">{$items}</ul>
+</section>',
+        'freizeit_profile_item' => '<li class="freizeit_profile_item">
+<div class="freizeit_profile_category">{$activity_category}</div>
+<div class="freizeit_profile_body">
+<div class="freizeit_profile_head"><a class="freizeit_profile_title" href="{$activity_url}">{$activity_title}</a> <span class="freizeit_profile_role">{$activity_role}</span></div>
+<div class="freizeit_profile_time">{$activity_time}</div>
+<div class="freizeit_profile_place">{$activity_place}</div>
+</div>
+</li>',
         'freizeit_overview' => '<html><head><title>{$lang->freizeitliste_page_title}</title>{$headerinclude}</head><body>{$header}{$freizeit_feedback_html}<div class="forum" style="margin-bottom: 12px;">{$freizeit_submit_form}</div>{$freizeit_categories_html}{$footer}</body></html>',
         'freizeit_category_block' => '<div class="thead"><strong>{$category_name}</strong></div><div class="tcat">{$category_description}</div><div class="forumlist">{$category_entries}</div><br />',
         'freizeit_entry_block' => '<table border="0" cellspacing="{$theme[\'borderwidth\']}" cellpadding="{$theme[\'tablespace\']}" class="tborder" style="margin-bottom: 10px;"><tr><td class="thead" colspan="2"><strong>{$entry_title}</strong></td></tr><tr><td class="trow1" width="25%"><strong>{$lang->freizeit_ort}</strong></td><td class="trow1">{$entry_ort}</td></tr><tr><td class="trow2"><strong>{$lang->freizeit_zeit}</strong></td><td class="trow2">{$entry_zeit}</td></tr><tr><td class="trow1"><strong>{$lang->freizeit_beschreibung}</strong></td><td class="trow1">{$entry_beschreibung}</td></tr><tr><td class="trow2"><strong>{$lang->freizeit_contacts}</strong></td><td class="trow2">{$entry_contacts}</td></tr><tr><td class="trow1"><strong>{$lang->freizeit_participants}</strong></td><td class="trow1">{$entry_participants}</td></tr><tr><td class="trow2" colspan="2">{$entry_participation_form}</td></tr></table>',
@@ -309,6 +328,8 @@ function freizeitliste_remove_templates()
 
     $titles = array(
         'freizeit_review',
+        'freizeit_profile',
+        'freizeit_profile_item',
         'freizeit_overview',
         'freizeit_category_block',
         'freizeit_entry_block',
