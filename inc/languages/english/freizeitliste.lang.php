@@ -81,3 +81,6 @@ $l['freizeit_review_pending'] = 'entry awaiting approval';
 $l['freizeit_review_change'] = 'contact change pending';
 $l['freizeit_review_open'] = 'Open the leisure list';
 $l['freizeit_review_queue'] = 'Review pending items';
+
+// Member profile
+$l['freizeit_profile_contact'] = 'contact person';

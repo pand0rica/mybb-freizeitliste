@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Activities in the member profile: `{$freizeit_profile}` (templates `freizeit_profile`, `freizeit_profile_item`), visible to the groups that may see participant lists.
 - Character sheet review (plugin *steckbriefe*): the team sees participations, contact roles and pending submissions of the account (template `freizeit_review`). Display only.
 
 ### Changed
